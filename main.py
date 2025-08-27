@@ -33,11 +33,13 @@ class AgeOfWar:
             user_clan = self._convert_to_dict(user_clan)
             opponent_clan = self._convert_to_dict(opponent_clan)
 
-            wins = 0
             user_clan_list = [k for k in user_clan]
             opponent_clan_list = [k for k in opponent_clan]
 
-            while wins < 3:
+            original_order = user_clan_list[:]
+
+            while True:
+                wins = 0
                 for ind in range(len(user_clan_list)):
                     my_class = user_clan_list[ind]
                     opp_class = opponent_clan_list[ind]
@@ -46,9 +48,13 @@ class AgeOfWar:
                             wins += 1
                 if wins >=3:
                         return "".join(f"{clan}#{user_clan[clan]}" for clan in user_clan_list)
-                else:   
-                    wins = 0
-                    user_clan_list = user_clan_list[1:] + user_clan_list[:1]
+                # rotate
+                user_clan_list = user_clan_list[1:] + user_clan_list[:1]
+
+                # if we rotated back → no chance of winning
+                if user_clan_list == original_order:
+                    return "There is no chance of winning"
+
 
         except Exception as e:
             return f"Unable to find the combination due to{str(e)}"
@@ -114,7 +120,7 @@ class AgeOfWar:
 
     
 if __name__ == "__main__":
-    user_clan = "Militia#3;FootArcher#20;LightCavalry#1000;Spearmen#10;HeavyCavalry#120"
+    user_clan = "Militia#30;FootArcher#20;LightCavalry#1000;Spearmen#10;HeavyCavalry#120"
     opponent_clan = "Militia#10;Spearmen#100;FootArcher#1000;LightCavalry#120;CavalryArcher#100"
     win_combination = AgeOfWar().generate_win_combination_oops_concept(user_clan, opponent_clan)
     print("Winning Arrangement:",win_combination)
